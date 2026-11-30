@@ -19,7 +19,9 @@ function CandidateCard({ title, type, icon: Icon, candidates, selectedId, onChan
             <h3 className="mt-2 truncate text-lg font-extrabold text-blue-950/85">{selected?.name || "No match found"}</h3>
           </div>
         </div>
-        {selected && <MatchMeter score={selected.score} />}
+        <span className="shrink-0 rounded-lg border border-indigo-200 bg-indigo-600 px-3 py-2 text-xs font-black uppercase tracking-wide text-white shadow-sm shadow-indigo-200">
+          {selected?.shortCode || "-"}
+        </span>
       </div>
 
       <select
@@ -39,7 +41,7 @@ function CandidateCard({ title, type, icon: Icon, candidates, selectedId, onChan
       {selected && (
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-black">
           <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600">{getRevisionLabel(selected.revision)}</span>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600">{selected.shortCode || "-"}</span>
+
           <span className={`rounded-full px-3 py-1 ${selected.isComplete ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
             {selected.isComplete ? "Ready" : "Incomplete"}
           </span>
